@@ -1,0 +1,116 @@
+.gooey-nav-container {
+  position: relative;
+  width: 100%;
+
+  overflow: hidden; /* Prevent overflow for effects */    
+  border-radius: 16px;
+        
+background-color: #181717;
+}
+
+nav {
+  position: relative;
+  display: flex;
+  justify-content: center ;
+  padding: 1rem;
+  overflow: hidden; /* Prevent overflow for effects */
+
+
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  position: relative;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  user-select: none;
+}
+
+nav li a {
+  text-decoration: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+nav li.active a {
+  transform: scale(1.1);
+}
+
+.effect {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 16px;
+  transition: all var(--time, 800ms) ease;
+  z-index: 1;
+}
+
+/* Bubble effect background */
+.effect.filter {
+  background: #d8c30633;
+  backdrop-filter: blur(10px);
+  mix-blend-mode: lighten;
+}
+
+/* Text effect (clone text with style) */
+.effect.text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #f7f7f7;
+  font-size: 1rem;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity var(--time, 800ms) ease;
+}
+
+.effect.text.active {
+  opacity: 1;
+}
+
+/* Particle animations */
+.particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale)) rotate(var(--rotate));
+  animation: float var(--time) ease-out forwards;
+}
+
+.point {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color, rgb(218, 168, 30));
+}
+
+/* Color variants */
+:root {
+  --color-1: #00f0ff;
+  --color-2: #91868e;
+  --color-3: #fff200;
+  --color-4: #8aff00;
+}
+
+/* Animation for particles */
+@keyframes float {
+  0% {
+    transform: translate(var(--start-x), var(--start-y)) scale(var(--scale)) rotate(var(--rotate));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--end-x), var(--end-y)) scale(0.5) rotate(calc(var(--rotate) * 2));
+    opacity: 0;
+  }
+}

@@ -1,0 +1,57 @@
+.product-detail {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.product-detail h2 {
+  font-size: 2rem;
+  color: #1e1e2f;
+  margin-bottom: 20px;
+}
+
+.product-detail img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.product-detail p {
+  font-size: 1rem;
+  color: #555;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+.product-detail h3 {
+  color: #e67e22;
+  font-size: 1.8rem;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .product-detail {
+    padding: 20px 10px;
+  }
+
+  .product-detail h2 {
+    font-size: 1.5rem;
+  }
+
+  .product-detail h3 {
+    font-size: 1.4rem;
+  }
+}
+
